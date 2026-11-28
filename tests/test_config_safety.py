@@ -46,3 +46,18 @@ def test_reading_level():
     assert ok
     bad, _ = reading_level_ok(["Notwithstanding extraordinarily complicated circumstances, the anthropomorphic creatures deliberated interminably about philosophical considerations."], "2-4")
     assert not bad
+
+
+def test_backup_restore_roundtrip(settings, db, tmp_path):
+    from studio.db import Production
+    from studio.storage import backup, restore
+    with db.session() as s:
+        s.add(Production(id="bk1", title="Backup me", instruction="i", mode="review", quality_level="draft"))
+    (settings.productions_dir / "bk1").mkdir(parents=True)
+    (settings.productions_dir / "bk1" / "manifest.json").write_text("{}")
+    archive = backup(settings.data_dir, tmp_path / "bk")
+    target = tmp_path / "restored"
+    restore(archive, target)
+    import sqlite3
+    rows = sqlite3.connect(target / "studio.db").execute("select title from productions").fetchall()
+    assert rows == [("Backup me",)] and (target / "productions/bk1/manifest.json").exists()

@@ -279,7 +279,11 @@ class Engine:
                 plan.setdefault("scene_art", []).append(f.scene_id)
                 plan.setdefault("animation", []).append(f.scene_id)
             elif f.name in ("loudness", "true_peak", "no_clipping", "no_long_silence", "audio_present"):
-                fixes["music_gain"] = round(fixes.get("music_gain", 0.32) * (0.8 if f.name != "no_long_silence" else 1.25), 3)
+                # quieter music only helps peaks/clipping; silence needs more music; loudness is re-normalised
+                if f.name in ("true_peak", "no_clipping"):
+                    fixes["music_gain"] = round(fixes.get("music_gain", 0.32) * 0.8, 3)
+                elif f.name == "no_long_silence":
+                    fixes["music_gain"] = round(fixes.get("music_gain", 0.32) * 1.25, 3)
                 plan.setdefault("audio_mix", [])
             elif f.name in ("subtitle_fit", "subtitle_coverage"):
                 fixes["subtitle_scale"] = round(fixes.get("subtitle_scale", 1.0) * 0.9, 3)

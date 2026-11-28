@@ -95,6 +95,14 @@ A stage is **skipped on resume** when its output file exists, validates against 
 | 17 | Publishing | Publishing | Export, gate decision | Publication records (IDs, URLs) | Gate passed; API confirms published / scheduled | Per platform, idempotent |
 | 18 | Analytics | Analytics | Publication records | Insight snapshots; recommendations | API data stored; recommendations fed to research | Periodic |
 
+### Execution order vs. brief step numbers
+
+Stages run in **dependency order**. Animation needs real voice durations for timing and lip-sync, so voice (step 9) runs before animation (step 8):
+
+`topic(1) → research(2) → story(3) → validation(4) → storyboard+direction(5) → characters(6) → scene_art(7) → voice(9) → timing(11a) → animation(8) → edit/timeline(11b) → music+SFX+mix(10) → subtitles(12) → render(13) → qa(14) ⇄ corrections(15) → export(16) → publish(17) → analytics(18)`
+
+Each stage declares the artefacts it reads as **direct** dependencies. Freshness is a hash over those files, and a test (`test_declared_dependencies_cover_artifacts_read`) fails if a stage loads an artefact it doesn't declare. Timelines bind clip **content hashes**, so a re-rendered scene always propagates to the final video.
+
 ## 5. Creative Direction Engine
 
 ```mermaid

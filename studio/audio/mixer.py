@@ -1,8 +1,7 @@
 """Mixer: places voice/SFX on the timeline, ducks music under speech, then
-EBU R128 loudness-normalises with FFmpeg's two-pass loudnorm."""
+loudness-normalises (EBU R128) with measured gain + a true-peak limiter."""
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -53,22 +52,36 @@ def mixdown(total_s: float, voice: list[Placement], sfx: list[Placement], music:
     return out
 
 
-_JSON = re.compile(r"\{[^{}]*\"input_i\"[^{}]*\}", re.S)
+_I = re.compile(r"I:\s+(-?[\d.]+) LUFS")
+_TP = re.compile(r"Peak:\s+(-?[\d.inf]+) dBFS")
+
+
+def measure(path: Path) -> tuple[float, float]:
+    """Integrated loudness (LUFS) and true peak (dBTP) via FFmpeg's EBU R128 meter."""
+    err = ffmpeg(["-i", str(path), "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"]).stderr
+    i, tp = _I.findall(err), _TP.findall(err)
+    return (float(i[-1]) if i else -70.0, float(tp[-1]) if tp and tp[-1] not in ("-inf", "inf") else -70.0)
 
 
 def loudnorm(in_wav: Path, out_wav: Path, target_lufs: float = -14.0, true_peak: float = -1.5, lra: float = 11.0) -> dict:
-    """Two-pass loudnorm; returns measured stats of the first pass."""
-    proc = ffmpeg(["-i", str(in_wav), "-af", f"loudnorm=I={target_lufs}:TP={true_peak}:LRA={lra}:print_format=json",
-                   "-f", "null", "-"])
-    m = _JSON.search(proc.stderr)
-    if not m:
-        raise RuntimeError("loudnorm measurement failed")
-    stats = json.loads(m.group(0))
-    af = (f"loudnorm=I={target_lufs}:TP={true_peak}:LRA={lra}:measured_I={stats['input_i']}:"
-          f"measured_TP={stats['input_tp']}:measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
-          f"offset={stats['target_offset']}:linear=true,aresample={SR}")
-    ffmpeg(["-i", str(in_wav), "-af", af, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)])
-    return stats
+    """Deterministic loudness normalisation: exact gain to the target, then a true-peak limiter.
+
+    FFmpeg's loudnorm silently falls back from linear to dynamic mode for some inputs (e.g. speech
+    with music ducking) and can undershoot by >1 LU; measured gain + limiter is predictable.
+    """
+    measured_i, measured_tp = measure(in_wav)
+    src = in_wav
+    for attempt in range(2):
+        gain = target_lufs - measured_i
+        limit = 10 ** ((true_peak - 0.3) / 20)
+        af = (f"volume={gain:.2f}dB,alimiter=limit={limit:.4f}:attack=5:release=60:level=false,"
+              f"aresample={SR}")
+        ffmpeg(["-i", str(src), "-af", af, "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)])
+        out_i, out_tp = measure(out_wav)
+        if abs(out_i - target_lufs) <= 0.5 or attempt == 1:
+            return {"input_i": measured_i, "input_tp": measured_tp, "output_i": out_i, "output_tp": out_tp}
+        # limiter ate some loudness: compensate once from the original source
+        measured_i -= (target_lufs - out_i)
 
 
 def write_mix(path: Path, samples: np.ndarray, target_lufs: float, true_peak: float) -> dict:

@@ -36,9 +36,9 @@ def test_ducking_and_loudnorm(tmp_path):
     assert np.abs(out[int(9.0 * 48000):int(9.5 * 48000)]).mean() > 0.12  # music alone, not ducked
     path = tmp_path / "mix.wav"
     write_mix(path, out, -14.0, -1.5)
-    proc = ffmpeg(["-i", str(path), "-af", "ebur128", "-f", "null", "-"])
-    lufs = float(proc.stderr.split("I:")[-1].split("LUFS")[0])
-    assert abs(lufs + 14.0) < 1.0
+    from studio.audio.mixer import measure
+    lufs, tp = measure(path)
+    assert abs(lufs + 14.0) <= 0.5 and tp <= -1.0
 
 
 def test_envelope_tracks_speech():

@@ -64,7 +64,7 @@ Assumes 20–25% regeneration overhead (QA corrections). Long-form premium is do
 
 ## 5. Rendering compute (measured on this 4-vCPU dev box)
 
-Measured figures are recorded in [`docs/MILESTONE_REPORTS.md`](MILESTONE_REPORTS.md) after end-to-end runs.
+Measured on 2026-11-28, Indian folktale, Reels + Shorts master (59 s, 1080×1920) plus long-form (74 s, 1920×1080), Kokoro voices: **about 4.5 min of wall time per production without QA corrections** (voice 16 s, animation 75 s, mix 15 s, final encodes 142 s, QA 15 s). A 4-vCPU VPS can therefore render about 10 productions per hour, so 30 shorts a month need under an hour of compute. Details: [MILESTONE_REPORTS.md](MILESTONE_REPORTS.md).
 
 ## 6. Development effort estimate
 

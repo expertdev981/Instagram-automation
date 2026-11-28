@@ -116,9 +116,22 @@ def backup(data_dir: Path, out_dir: Path, include_media: bool = False) -> Path:
     target = out_dir / f"studio-backup-{stamp}.tar.gz"
     media_ext = {".mp4", ".wav", ".png", ".jpg", ".ass", ".srt"}
     with tarfile.open(target, "w:gz") as tar:
+        db_file = data_dir / "studio.db"
+        if db_file.exists():  # consistent snapshot even while the DB is in use (WAL mode)
+            import sqlite3
+            snap = out_dir / f".snapshot-{stamp}.db"
+            src, dst = sqlite3.connect(db_file), sqlite3.connect(snap)
+            with dst:
+                src.backup(dst)
+            src.close()
+            dst.close()
+            tar.add(snap, arcname="studio.db")
+            snap.unlink()
         for p in sorted(data_dir.rglob("*")):
             if not p.is_file() or "models" in p.relative_to(data_dir).parts or "backups" in p.parts:
                 continue
+            if p.name.startswith("studio.db") or p.name.startswith("queue.db"):
+                continue  # DB added above as a consistent snapshot; queue state is transient
             if p.suffix in media_ext and not include_media:
                 continue
             tar.add(p, arcname=str(p.relative_to(data_dir)))

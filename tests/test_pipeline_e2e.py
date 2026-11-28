@@ -110,10 +110,10 @@ def test_qa_correction_plan_routes_to_scene(produced):
     eng, _ = produced
     from studio.schemas import QACheck
     plan = eng.correction_plan([QACheck(name="no_frozen_video", passed=False, scene_id="s02", route_to="animation"),
-                                QACheck(name="loudness", passed=False, route_to="audio_mix")])
+                                QACheck(name="no_clipping", passed=False, route_to="audio_mix")])
     assert plan == {"scene_art": ["s02"], "animation": ["s02"], "audio_mix": []}
     assert eng.dirty_scenes("animation") == {"s02"}
-    assert eng.manifest["corrections"]["music_gain"] < 0.32
+    assert eng.manifest["corrections"]["music_gain"] < 0.32  # clipping -> quieter music
 
 
 def test_declared_dependencies_cover_artifacts_read():
