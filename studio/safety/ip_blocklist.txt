@@ -1,0 +1,51 @@
+# Protected franchise / character / studio names. Lowercase, one per line.
+# Matching is whole-word, case-insensitive. Extend as needed.
+disney
+pixar
+dreamworks
+nickelodeon
+cartoon network
+cocomelon
+peppa pig
+bluey
+paw patrol
+pokemon
+pokémon
+pikachu
+mickey mouse
+minnie mouse
+donald duck
+winnie the pooh
+moana
+simba
+lion king
+spongebob
+dora the explorer
+chhota bheem
+chota bheem
+motu patlu
+shin chan
+doraemon
+peter rabbit
+paddington
+thomas the tank engine
+sesame street
+elmo
+barbie
+hello kitty
+sonic the hedgehog
+minecraft
+harry potter
+marvel comics
+marvel studios
+spider-man
+spiderman
+batman
+superman
+studio ghibli
+ghibli
+totoro
+looney tunes
+bugs bunny
+tom and jerry
+scooby-doo

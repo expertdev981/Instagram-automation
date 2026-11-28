@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Audit log{% endblock %}{% block body %}<div class="card"><h1>Audit log</h1><table>
+{% for r in rows %}<tr><td class="muted">{{r.ts.strftime('%Y-%m-%d %H:%M:%S')}}</td><td>{{r.actor}}</td><td>{{r.action}}</td><td>{{r.target}}</td><td class="muted">{{r.details|tojson}}</td></tr>{% endfor %}</table></div>{% endblock %}

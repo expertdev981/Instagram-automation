@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Analytics{% endblock %}{% block body %}<div class="card"><h1>Analytics</h1>
+<p>Measured publications: {{summary.publications_measured}}</p><div class="row"><div><h3>Average views by visual style</h3><table>
+{% for k,v in summary.avg_views_by_style.items() %}<tr><td>{{k}}</td><td>{{v}}</td></tr>{% else %}<tr><td class="muted">No data yet</td></tr>{% endfor %}</table></div>
+<div><h3>Average views by story value</h3><table>{% for k,v in summary.avg_views_by_value.items() %}<tr><td>{{k}}</td><td>{{v}}</td></tr>{% else %}<tr><td class="muted">No data yet</td></tr>{% endfor %}</table></div></div>
+<h3>Insights fed to the Research agent</h3><pre style="white-space:pre-wrap">{{insights}}</pre></div>
+<div class="card"><h2>Style memory (most recent first)</h2><table><tr><th>Style</th><th>Palette</th><th>Font</th><th>Music</th><th>Camera</th><th>Transitions</th></tr>
+{% for s in memory %}<tr><td>{{s.style}}</td><td>{{s.palette}}</td><td>{{s.font}}</td><td>{{s.music}}</td><td>{{s.camera}}</td><td>{{s.transitions}}</td></tr>{% endfor %}</table></div>{% endblock %}

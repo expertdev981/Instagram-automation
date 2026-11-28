@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}{% block body %}
+{% if msg %}<div class="card"><strong>{{msg}}</strong></div>{% endif %}
+<form method="post" action="/settings"><div class="card"><h1>Operating mode</h1>
+<label><input type="radio" name="mode" value="development" {{'checked' if s.mode=='development'}}> A · Development (never publishes; dry runs)</label><br>
+<label><input type="radio" name="mode" value="review" {{'checked' if s.mode=='review'}}> B · Review (finished videos wait for my approval) — default</label><br>
+<label><input type="radio" name="mode" value="autonomous" {{'checked' if s.mode=='autonomous'}}> C · Autonomous (generate, validate and publish on schedule)</label><br>
+<label><input type="checkbox" name="autonomous_enabled" value="true" {{'checked' if s.autonomous.enabled}}> Enable autonomous daily production</label>
+<label><input type="checkbox" name="auto_publish" value="true" {{'checked' if s.publishing.auto_publish}}> Enable automatic publishing</label><br>
+<label><input type="checkbox" name="confirm_autonomous" value="true"> I confirm autonomous mode may publish without asking me (requires authorised accounts)</label>
+<h2 style="margin-top:14px">Quality & limits</h2>
+<label>Quality <select name="quality_level">{% for q in ['draft','standard','premium'] %}<option {{'selected' if s.quality_level==q}}>{{q}}</option>{% endfor %}</select></label>
+<label>Daily limit <input type="number" name="daily_limit" min="0" value="{{s.publishing.daily_limit}}" style="width:70px"></label>
+<label>Weekly limit <input type="number" name="weekly_limit" min="0" value="{{s.publishing.weekly_limit}}" style="width:70px"></label>
+<label>Window <input type="number" name="publish_start" min="0" max="23" value="{{s.publishing.publish_window_hours[0]}}" style="width:60px">–<input type="number" name="publish_end" min="1" max="24" value="{{s.publishing.publish_window_hours[1]}}" style="width:60px"> h ({{s.publishing.timezone}})</label></div>
+<div class="card"><h2>Creative preferences</h2><p class="muted">Blocked styles are never chosen. Pinning forces one style (disables novelty).</p><div class="grid">
+{% for sid, st in styles.items() %}<label><input type="checkbox" name="blocked_styles" value="{{sid}}" {{'checked' if sid in s.creative.blocked_styles}}> block {{st.name}}</label>{% endfor %}</div>
+<label>Pin style <select name="pinned_style"><option value="">(none — let the director choose)</option>{% for sid, st in styles.items() %}<option value="{{sid}}" {{'selected' if s.creative.pinned_style==sid}}>{{st.name}}</option>{% endfor %}</select></label></div>
+<button type="submit">Save settings</button></form>
+<div class="card" style="margin-top:16px"><h2>Accounts (official OAuth)</h2>
+{% for p in ['instagram','youtube'] %}<p><strong>{{p}}</strong>: {% if accounts.get(p) %}<span class="ok">connected as {{accounts[p].account}}</span>{% if accounts[p].expires_at %} · expires {{accounts[p].expires_at}}{% endif %}{% else %}<span class="bad">not connected</span>{% endif %}
+<a class="btn" href="/oauth/{{p}}/start">Connect {{p}}</a></p>{% endfor %}
+<p class="muted">Requires app credentials in .env and STUDIO_SECRET_KEY (see docs/CREDENTIALS.md). Passwords are never requested or stored.</p></div>{% endblock %}

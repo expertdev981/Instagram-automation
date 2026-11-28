@@ -1,0 +1,91 @@
+category,repo,stars,last_push,license,lang,gpu,local,paid,pq,au,in,ma,ce,li,decision,notes
+Video generation,Wan-Video/Wan2.2,18985,2026-09-21,Apache-2.0,Python,24-80GB VRAM (5B TI2V fits 24GB),yes,no (fal/replicate hosted ~$0.04-0.08/s),9,8,8,8,7,10,SELECT (cloud via fal; self-host via ComfyUI),Best open image-to-video quality/licence ratio; MoE 14B + 5B TI2V
+Video generation,Wan-Video/Wan2.1,17510,2026-03-05,Apache-2.0,Python,8-80GB VRAM,yes,no,8,8,8,6,7,10,superseded by 2.2,Keep only as fallback model id
+Video generation,Lightricks/LTX-Video,11517,2026-11-02,Apache-2.0 code / LTXV open-weights licence,Python,12-24GB VRAM,yes,no,7,8,8,9,9,7,SELECT (fast/cheap tier),Very fast; weights licence has revenue threshold - verify
+Video generation,Tencent-Hunyuan/HunyuanVideo,12839,2026-10-08,Tencent Hunyuan Community,Python,45-80GB VRAM,yes,no,9,6,6,8,5,4,REJECT,Licence excludes EU/UK/KR + MAU cap; heavy
+Video generation,Tencent-Hunyuan/HunyuanVideo-1.5,4622,2026-04-10,Tencent Hunyuan Community,Python,14-24GB VRAM,yes,no,8,6,6,7,7,4,REJECT,Same territorial licence issue
+Video generation,zai-org/CogVideo,13236,2025-11-04,Apache-2.0 code / CogVideoX licence weights,Python,12-24GB VRAM,yes,no,6,7,7,5,7,6,REJECT,Outclassed by Wan 2.2; stale
+Video generation,genmoai/mochi,3769,2026-10-22,Apache-2.0,Python,24-60GB VRAM,yes,no,7,6,6,6,5,10,REJECT,Photoreal bias; weak for cartoons
+Video generation,lllyasviel/FramePack,17409,2025-10-16,Apache-2.0,Python,6GB+ VRAM,yes,no,7,6,6,5,9,10,OPTIONAL (low-VRAM self-host),Long clips on small GPUs; Hunyuan-based weights
+Image generation,Comfy-Org/ComfyUI,148981,2026-11-28,GPL-3.0,Python,4-24GB VRAM,yes,no,9,9,9,10,9,6,SELECT (as separate HTTP service only),Workflow-graph API; GPL OK because we call it over HTTP and never import/link it
+Image generation,huggingface/diffusers,34987,2026-11-28,Apache-2.0,Python,6-24GB VRAM,yes,no,8,8,8,10,8,10,OPTIONAL (in-process self-host path),Library alternative to ComfyUI; more code per model
+Image generation,black-forest-labs/flux,26086,2025-07-31,Apache-2.0 code / FLUX.1-dev non-commercial,Python,16-24GB VRAM,yes,API paid,9,8,8,6,6,5,API-only (Kontext pro) ,Open dev/Kontext-dev weights are non-commercial -> use BFL/fal API (commercial rights) or schnell
+Image generation,QwenLM/Qwen-Image,8505,2026-02-10,Apache-2.0,Python,24GB+ VRAM,yes,no,9,8,8,7,7,10,SELECT (self-host image model),Strong text rendering + editing; Apache weights
+Image generation,AUTOMATIC1111/stable-diffusion-webui,165400,2026-03-02,AGPL-3.0,Python,4-12GB VRAM,yes,no,6,5,5,4,8,3,REJECT,AGPL + slowing maintenance; ComfyUI is the better API surface
+Image generation,VectorSpaceLab/OmniGen2,4120,2026-03-20,Apache-2.0,Python,17GB+ VRAM,yes,no,7,7,7,6,7,10,WATCH,Multi-reference generation; younger ecosystem
+Image generation,Kwai-Kolors/Kolors,4592,2024-11-13,Apache-2.0 code / Kolors licence,Python,12GB VRAM,yes,no,6,6,6,3,8,5,REJECT,Stale
+Character consistency,tencent-ailab/IP-Adapter,6721,2024-06-28,Apache-2.0,Jupyter,8GB+ VRAM,yes,no,7,7,7,3,9,10,OPTIONAL (via ComfyUI node),Original repo stale but technique lives on in ComfyUI nodes
+Character consistency,cubiq/ComfyUI_IPAdapter_plus,6192,2025-04-14,GPL-3.0,Python,8GB+ VRAM,yes,no,8,8,8,4,9,6,OPTIONAL (inside ComfyUI service),Maintenance-only mode; GPL contained in ComfyUI process
+Character consistency,HVision-NKU/StoryDiffusion,6504,2024-09-26,Apache-2.0,Jupyter,24GB VRAM,yes,no,7,5,5,3,7,10,REJECT,Research code; stale
+Character consistency,ToTheBeginning/PuLID,3559,2025-07-31,Apache-2.0,Python,16-24GB VRAM,yes,no,7,6,6,5,8,10,REJECT,Face-ID oriented (photoreal humans) - wrong fit for cartoons
+Character consistency,instantX-research/InstantID,11993,2024-07-18,Apache-2.0 (insightface models NC),Python,16GB VRAM,yes,no,7,6,6,3,8,4,REJECT,Depends on non-commercial insightface models; photoreal faces
+Character consistency,TencentARC/PhotoMaker,10080,2024-10-31,Apache-2.0 / mixed,Jupyter,16GB VRAM,yes,no,6,6,6,3,8,5,REJECT,Photoreal humans; stale
+Character consistency,bytedance/UNO,1364,2025-09-12,Apache-2.0 code / FLUX-dev base NC,Python,24GB VRAM,yes,no,7,6,6,4,7,4,REJECT,Built on FLUX.1-dev (non-commercial)
+2D animation,facebookresearch/AnimatedDrawings,12812,2025-09-03,MIT,Python,CPU ok,yes,no,6,6,6,2,10,10,REJECT (archived),Archived; humanoid-only rigs; inspires our parametric puppet approach
+2D animation,guoyww/AnimateDiff,12305,2024-07-31,Apache-2.0,Python,12GB+ VRAM,yes,no,5,6,6,2,8,10,REJECT,Superseded by Wan/LTX
+2D animation,Doubiiu/ToonCrafter,6074,2025-03-19,Apache-2.0,Python,24GB VRAM,yes,no,7,5,5,4,7,10,OPTIONAL (cartoon in-betweening),Good for keyframe interpolation of 2D styles
+3D animation,blender/blender,22647,2026-11-28,GPL-2.0+ (outputs unrestricted),C++,CPU/GPU,yes,no,10,7,6,10,9,8,PHASE 2 (3D style via headless bpy subprocess),Full 3D pipeline; run as subprocess so GPL does not attach to our code
+Lip sync,DanielSWolf/rhubarb-lip-sync,2820,2026-06-16,MIT (bundled deps vary),C++,CPU,yes,no,8,9,9,7,10,9,SELECT (2D viseme timing),Purpose-built for cartoon mouth shapes; CLI binary
+Lip sync,bytedance/LatentSync,6340,2025-06-20,Apache-2.0,Python,18GB+ VRAM,yes,no,8,7,7,5,7,10,OPTIONAL (lip-sync on generated video),For AI-video close-ups only
+Lip sync,Rudrabha/Wav2Lip,13292,2025-06-22,Non-commercial (research),Python,4GB VRAM,yes,no,6,7,7,4,9,1,REJECT,Licence forbids commercial use
+Lip sync,OpenTalker/SadTalker,14228,2024-06-26,Apache-2.0 (mixed assets),Python,8GB VRAM,yes,no,6,6,6,2,8,6,REJECT,Photoreal talking heads; stale
+Lip sync,KwaiVGI/LivePortrait,0,unknown,MIT code / insightface NC deps,Python,8GB VRAM,yes,no,8,6,6,6,8,4,REJECT,Portrait reenactment; NC dependency (metadata API scoped off - from prior knowledge)
+TTS,hexgrad/kokoro,10433,2025-08-06,Apache-2.0 (weights Apache),Python/JS,CPU real-time,yes,no,8,9,9,7,10,10,SELECT (default local narrator),82M params; runs on CPU via kokoro-onnx (MIT)
+TTS,resemble-ai/chatterbox,28174,2026-11-04,MIT,Python,GPU recommended,yes,no,9,8,8,9,8,9,SELECT (expressive local tier; GPU),Emotion control; outputs carry Perth watermark
+TTS,SWivid/F5-TTS,15676,2026-11-26,MIT code / CC-BY-NC weights,Python,8GB VRAM,yes,no,8,7,7,9,8,3,REJECT,Pretrained weights non-commercial (Emilia data)
+TTS,index-tts/index-tts,25329,2026-09-29,Custom (commercial needs permission),Python,8GB VRAM,yes,no,9,7,7,8,8,4,REJECT,Licence requires separate commercial permission
+TTS,fishaudio/fish-speech,33901,2026-11-14,Apache code / CC-BY-NC-SA weights,Python,8GB VRAM,yes,API paid,9,7,7,9,7,3,REJECT (self-host),Weights NC; their paid API is an option but redundant with ElevenLabs
+TTS,coqui-ai/TTS,46293,2024-08-16,MPL-2.0 code / XTTS CPML (NC),Python,CPU/GPU,yes,no,7,7,7,2,9,4,REJECT,Company shut down; XTTS weights non-commercial
+TTS,idiap/coqui-ai-TTS,0,unknown,MPL-2.0,Python,CPU/GPU,yes,no,7,7,7,7,9,6,WATCH,Community fork of Coqui (metadata scoped off)
+TTS,2noise/ChatTTS,40049,2026-04-10,AGPL-3.0 code / CC-BY-NC weights,Python,4GB VRAM,yes,no,7,6,6,7,8,1,REJECT,AGPL + NC weights
+TTS,suno-ai/bark,39427,2024-08-19,MIT,Jupyter,8GB VRAM,yes,no,5,5,5,2,7,10,REJECT,Unstable/hallucinating output; abandoned
+TTS,rhasspy/piper,11336,2025-08-26,MIT (archived),C++,CPU,yes,no,6,9,9,2,10,10,REJECT (archived),Moved to OHF-Voice/piper1-gpl (GPL-3)
+TTS,OHF-Voice/piper1-gpl,6436,2026-11-28,GPL-3.0,C++,CPU,yes,no,6,9,8,9,10,6,FALLBACK (subprocess only),Robotic for kids' stories; GPL as subprocess OK
+TTS,elevenlabs/elevenlabs-python,3196,2026-11-25,MIT SDK / paid service,Python,none,no,yes ($6-99/mo),10,9,9,9,5,9,SELECT (premium cloud voices),Commercial licence on paid plans; pre-made/licensed voices only
+Voice cloning,myshell-ai/OpenVoice,38352,2025-04-19,MIT,Python,8GB VRAM,yes,no,7,6,6,4,8,9,NOT USED,Cloning only with documented consent; not needed for original characters
+Music,ace-step/ACE-Step,5121,2026-02-15,Apache-2.0,Python,8-24GB VRAM,yes,no,8,7,7,6,8,10,SELECT (GPU music tier),Apache weights - safe for commercial background music
+Music,facebookresearch/audiocraft,23984,2026-03-03,MIT code / CC-BY-NC weights,Jupyter,16GB VRAM,yes,no,8,7,7,5,8,2,REJECT,MusicGen/AudioGen weights non-commercial
+Music/SFX,Stability-AI/stable-audio-tools,3923,2026-11-01,MIT code / Stability Community licence,Python,8-16GB VRAM,yes,no,8,7,7,8,8,6,OPTIONAL (SFX tier),Community licence free under revenue cap - verify
+SFX,haoheliu/AudioLDM2,2647,2024-09-29,CC-BY-NC-SA (model),Python,8GB VRAM,yes,no,6,6,6,2,8,2,REJECT,Non-commercial; stale
+Subtitles/ASR,SYSTRAN/faster-whisper,27080,2026-11-25,MIT,Python,CPU int8 ok,yes,no,9,9,9,9,10,10,SELECT (QA transcription + alignment),4x faster than whisper; CPU viable for QA
+Subtitles/ASR,openai/whisper,113631,2026-08-31,MIT,Python,CPU/GPU,yes,no,8,8,8,7,8,10,superseded by faster-whisper,Same models slower runtime
+Subtitles/ASR,m-bain/whisperX,26041,2026-11-21,BSD-2-Clause,Python,GPU preferred,yes,no,9,8,7,9,8,9,OPTIONAL (word alignment upgrade),Heavier deps (pyannote) - only if needed
+Subtitles/ASR,linto-ai/whisper-timestamped,2859,2026-09-28,AGPL-3.0,Python,CPU/GPU,yes,no,7,8,7,7,9,3,REJECT,AGPL
+Subtitles/ASR,jianfch/stable-ts,2290,2026-05-30,MIT (archived),Python,CPU/GPU,yes,no,7,8,8,2,9,10,REJECT (archived),
+Video editing,Zulko/moviepy,15227,2026-08-26,MIT,Python,CPU,yes,no,6,8,8,7,9,10,REJECT (perf),Convenient but slow per-frame; we pipe frames to FFmpeg directly
+Video editing,remotion-dev/remotion,76256,2026-11-27,Remotion licence (free <=3 people),TypeScript,CPU (Chromium),yes,company licence if 4+ staff,9,9,7,10,7,6,OPTIONAL (typography-heavy styles),Excellent but adds Node+Chromium; licence changes with team size
+Video editing,motion-canvas/motion-canvas,20448,2026-07-02,MIT,TypeScript,CPU,yes,no,8,6,6,7,9,10,REJECT,Editor-centric; headless rendering less mature
+Video editing,redotvideo/revideo,0,unknown,MIT,TypeScript,CPU,yes,no,7,8,7,5,9,10,WATCH,Headless Motion Canvas fork (metadata scoped off)
+Video editing,kkroening/ffmpeg-python,11023,2024-08-04,Apache-2.0,Python,CPU,yes,no,6,8,8,2,10,10,REJECT,Unmaintained; plain subprocess calls are clearer
+Video rendering,FFmpeg (system binary 6.1),0,2026,LGPL/GPL build,C,CPU,yes,no,10,10,10,10,10,8,SELECT (core media engine),Invoked as subprocess - no linking
+Video rendering,PyAV-Org/PyAV,3351,2026-11-27,BSD-3-Clause,Python,CPU,yes,no,8,8,8,9,10,10,OPTIONAL,In-process decode for QA frame sampling
+Video rendering,mltframework/mlt,1890,2026-11-27,LGPL-2.1,C,CPU,yes,no,8,6,5,9,10,8,REJECT,Powerful but XML-heavy; FFmpeg filtergraphs suffice
+Video QA,Breakthrough/PySceneDetect,5678,2026-11-28,BSD-3-Clause,Python,CPU,yes,no,8,9,9,9,10,10,SELECT (scene-cut & freeze QA),Validates expected scene count and transitions
+Video QA,Netflix/vmaf,5664,2026-11-16,BSD+Patent,C,CPU,yes,no,9,7,6,9,10,9,REJECT (no reference video),Full-reference metric; we have no reference
+Content safety,notAI-tech/NudeNet,2511,2026-06-09,AGPL-3.0,Python,CPU,yes,no,7,8,7,7,10,3,REJECT (AGPL),Use Claude vision review of keyframes instead
+Story/agents,anthropics/anthropic-sdk-python,4120,2026-11-24,Apache-2.0,Python,none,no,yes (tokens),10,10,10,10,7,10,SELECT (runtime LLM),Structured outputs + prompt caching
+Story/agents,anthropics/claude-agent-sdk-python,8661,2026-11-25,MIT,Python,none,no,yes (tokens),9,9,8,10,7,10,OPTIONAL (headless Claude Code driver),Can drive .claude/agents headlessly
+Orchestration,langchain-ai/langgraph,45528,2026-11-26,MIT,Python,none,yes,no,8,8,7,10,9,10,REJECT (unneeded abstraction),Our pipeline is a fixed DAG with typed stages
+Orchestration,crewAIInc/crewAI,61339,2026-11-28,MIT,Python,none,yes,no,7,7,6,10,9,10,REJECT,Role-play abstraction duplicates Claude Code subagents
+Orchestration,microsoft/autogen,61967,2026-11-12,CC-BY-4.0/MIT,Python,none,yes,no,7,7,6,2,9,9,REJECT (archived),Archived
+Job queue,coleifer/huey,6068,2026-11-05,MIT,Python,none,yes,no,8,9,9,8,10,10,SELECT (queue + periodic tasks on SQLite),No Redis needed; swap to Redis backend later
+Job queue,rq/rq,10713,2026-11-28,BSD-2-Clause,Python,none,yes,no,8,9,9,9,9,10,ALTERNATIVE (when on Redis),Requires Redis
+Job queue,celery/celery,29280,2026-11-28,BSD-3-Clause,Python,none,yes,no,9,9,8,10,8,10,REJECT (overkill),Broker + heavy ops for a single-node studio
+Workflow,PrefectHQ/prefect,24255,2026-11-28,Apache-2.0,Python,none,yes,optional cloud,9,9,8,10,8,10,REJECT (for now),Great but adds server; our manifest gives resume semantics
+Workflow,n8n-io/n8n,212368,2026-11-28,Sustainable Use (fair-code),TypeScript,none,yes,optional,8,8,6,10,8,5,REJECT,Low-code; licence limits; poor fit for media DAG
+Scheduling,agronholm/apscheduler,7725,2026-11-21,MIT,Python,none,yes,no,8,9,9,8,10,10,ALTERNATIVE,Huey periodic tasks cover our needs
+YouTube publishing,googleapis/google-api-python-client,8985,2026-11-24,Apache-2.0,Python,none,yes,no (free quota),10,10,10,10,10,10,SELECT,Official client; resumable uploads
+YouTube publishing,tokland/youtube-upload,2189,2024-04-25,GPL-3.0?,Python,none,yes,no,4,6,5,1,10,5,REJECT,Unmaintained
+Instagram publishing,facebook/facebook-python-business-sdk,0,unknown,Facebook Platform licence,Python,none,yes,no,6,6,5,7,10,8,REJECT,Marketing-API focused; IG publishing is 4 REST calls - use httpx directly
+Instagram publishing,subzeroid/instagrapi,7201,2026-11-27,MIT (unofficial),Python,none,yes,no,5,8,7,9,10,1,REJECT (ToS violation),Private-API/password automation - explicitly forbidden by brief
+All-in-one (reference only),harry0703/MoneyPrinterTurbo,146081,2026-11-28,MIT,Python,optional,yes,optional,5,8,5,10,8,10,REJECT (study only),Stock-footage slideshow generator - the anti-pattern the brief rejects
+All-in-one (reference only),FujiwaraChoki/MoneyPrinter,14254,2026-03-26,MIT,Python,none,yes,optional,4,7,4,6,8,10,REJECT (study only),MoviePy + stock clips
+All-in-one (reference only),RayVentura/ShortGPT,8215,2025-02-10,MIT,Python,none,yes,optional,5,7,5,4,8,10,REJECT (study only),Stale
+All-in-one (reference only),X-PLUG/MM-StoryAgent,0,unknown,Apache-2.0,Python,GPU,yes,no,6,6,5,4,7,9,STUDY,Multi-agent storybook research; validates our agent split
+Dashboard,fastapi/fastapi,104987,2026-11-24,MIT,Python,none,yes,no,10,9,10,10,10,10,SELECT (API + dashboard),Server-rendered Jinja2 + HTMX; no JS build
+Dashboard,streamlit/streamlit,46531,2026-11-28,Apache-2.0,Python,none,yes,no,7,6,6,10,10,10,REJECT,Rerun model awkward for long jobs/OAuth callbacks
+Dashboard,gradio-app/gradio,44178,2026-11-27,Apache-2.0,Python,none,yes,no,7,6,6,10,10,10,REJECT,Demo-oriented
+Data,sqlalchemy/sqlalchemy,12315,2026-11-24,MIT,Python,none,yes,no,10,9,10,10,10,10,SELECT (SQLite -> PostgreSQL),
+Data,pydantic/pydantic,29707,2026-11-25,MIT,Python,none,yes,no,10,10,10,10,10,10,SELECT (all stage I/O schemas),
+Cloud inference,fal-ai/fal,985,2026-11-27,Apache-2.0,Python,none,no,yes (per output),9,9,9,9,6,9,SELECT (cloud image/video gateway),One key for Wan/Kling/Seedream/Nano Banana/LTX
+Cloud inference,replicate/replicate-python,918,2025-08-26,Apache-2.0,Python,none,no,yes,8,9,9,6,6,9,ALTERNATIVE,Similar catalogue; slower SDK cadence

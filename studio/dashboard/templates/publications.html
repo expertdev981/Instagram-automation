@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Schedule{% endblock %}{% block body %}<div class="card"><h1>Publishing schedule & history</h1>
+<table><tr><th>Production</th><th>Platform</th><th>Status</th><th>Scheduled</th><th>Published</th><th>URL</th><th>Detail</th></tr>
+{% for p in pubs %}<tr><td><a href="/productions/{{p.production_id}}">{{p.production_id}}</a></td><td>{{p.platform}}/{{p.format}}</td><td>{{p.status}}</td>
+<td>{{p.scheduled_for or ''}}</td><td>{{p.published_at or ''}}</td><td>{% if p.url %}<a href="{{p.url}}">{{p.url}}</a>{% endif %}</td><td class="muted">{{p.detail}}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Nothing published or scheduled yet.</td></tr>{% endfor %}</table></div>{% endblock %}

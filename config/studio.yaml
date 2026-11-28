@@ -1,0 +1,75 @@
+# Studio configuration. Environment variables (STUDIO_*) override these values.
+mode: review                # development | review | autonomous  (review is the safe default)
+quality_level: standard     # draft | standard | premium
+
+llm:
+  provider: auto            # auto | anthropic | offline   (auto = anthropic if ANTHROPIC_API_KEY else offline)
+  model: claude-opus-5-5
+  effort: medium
+  cheap_model: claude-haiku-5-5   # used for captions/hashtags when quality_level != premium
+  max_tokens: 16000
+
+production:
+  default_short_duration_s: 60
+  default_long_duration_s: 240
+  short_max_duration_s: 90
+  formats: [reels, shorts]        # default targets; add longform for 16:9
+  fps: 30
+  words_per_minute: {"2-4": 110, "5-8": 130, "8-10": 145}
+  render_workers: 4
+
+render_presets:
+  vertical: {width: 1080, height: 1920, fps: 30}
+  horizontal: {width: 1920, height: 1080, fps: 30}
+  test_vertical: {width: 270, height: 480, fps: 15}
+  test_horizontal: {width: 480, height: 270, fps: 15}
+
+creative:
+  style_memory_window: 8
+  allowed_styles: []        # empty = all
+  blocked_styles: []
+  pinned_style: null        # force a style (overrides novelty)
+  style_weights: {}         # e.g. {watercolor_storybook: 1.5}
+
+audio:
+  tts_provider: auto        # auto | kokoro | elevenlabs | placeholder
+  kokoro_model: data/models/kokoro/kokoro-v1.0.onnx
+  kokoro_voices: data/models/kokoro/voices-v1.0.bin
+  target_lufs: -14.0
+  true_peak_db: -1.5
+
+qa:
+  max_corrections: 2
+  duration_tolerance: 0.10
+  black_min_s: 0.5
+  freeze_min_s: 2.5
+  silence_max_s: 2.0
+  lufs_tolerance: 1.5
+  max_true_peak_db: -1.0
+  max_wer: 0.15
+  subtitle_max_cps: 17
+  subtitle_max_lines: 2
+
+budget:
+  max_usd_per_short: 5.0
+  max_usd_per_long: 25.0
+
+publishing:
+  auto_publish: false
+  daily_limit: 2
+  weekly_limit: 10
+  platforms: [instagram, youtube]
+  publish_window_hours: [16, 19]   # local hours when scheduled posts go out
+  timezone: Asia/Kolkata
+  youtube:
+    category_id: "1"               # 1 Film & Animation, 27 Education
+    privacy: public
+    made_for_kids: true
+    contains_synthetic_media: false
+    default_language: en
+  instagram:
+    share_to_feed: true
+
+autonomous:
+  enabled: false                   # must be set explicitly AND accounts authorised
+  productions_per_day: 1

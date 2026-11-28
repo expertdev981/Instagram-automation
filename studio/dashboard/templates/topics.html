@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Topics{% endblock %}{% block body %}<div class="card"><h1>Topic database</h1>
+<table><tr><th>Title</th><th>Genre</th><th>Value</th><th>Age</th><th>Culture</th><th>Status</th><th>Source</th></tr>
+{% for t in topics %}<tr><td>{{t.title}}<br><span class="muted">{{t.moral}}</span></td><td>{{t.genre}}</td><td>{{t.value}}</td><td>{{t.age_band}}</td><td>{{t.culture}}</td><td>{{t.status}}</td><td>{{t.source}}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No topics yet.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Productions{% endblock %}{% block body %}
+<div class="card"><h2>New production</h2>
+<form method="post" action="/productions" class="row">
+<textarea name="instruction" rows="2" style="flex:3 1 420px" required placeholder="Create a 60-second animated moral story about honesty for children aged 5-8 for Instagram Reels and YouTube Shorts"></textarea>
+<div style="flex:1 1 220px"><label><input type="checkbox" name="formats" value="reels" checked> Reels</label>
+<label><input type="checkbox" name="formats" value="shorts" checked> Shorts</label>
+<label><input type="checkbox" name="formats" value="longform"> Long-form</label><br>
+<label>Seconds <input type="number" name="duration" value="60" min="20" max="90" style="width:70px"></label>
+<label>Preset <select name="preset"><option value="">full HD</option><option value="test">fast preview</option></select></label><br>
+<button type="submit">Produce</button></div></form></div>
+<div class="card"><h2>Agents</h2><div class="grid">
+{% for key, label in agents %}{% set st = agent_state[key] %}
+<div class="card" style="margin:0"><strong>{{label}}</strong><br><span class="ok">{{st.done}} done</span> · <span class="bad">{{st.failed}} failed</span></div>
+{% endfor %}</div></div>
+<div class="card"><h2>Accounts</h2>
+{% for p in ["instagram","youtube"] %}{% if accounts.get(p) %}<span class="badge ok">{{p}}: {{accounts[p].account}}{% if accounts[p].expired %} (expired){% endif %}</span>
+{% else %}<span class="badge bad">{{p}}: not connected</span>{% endif %} {% endfor %} <a href="/settings">manage</a></div>
+<div class="card"><h2>Productions</h2><table><tr><th>Production</th><th>Status</th><th>Stage</th><th>Cost</th><th>Created</th></tr>
+{% for p in productions %}<tr><td><a href="/productions/{{p.id}}">{{p.title or p.id}}</a><br><span class="muted">{{p.id}}</span></td>
+<td><span class="badge {{'ok' if p.status in ('published','approved','awaiting_approval','ready_dev') else ('bad' if p.status in ('failed','needs_human','rejected','budget_exceeded') else '')}}">{{p.status}}</span>{% if p.id in running %} ⏳{% endif %}</td>
+<td>{{p.current_stage}}</td><td>${{'%.2f'|format(p.cost_usd)}}</td><td class="muted">{{p.created_at.strftime('%Y-%m-%d %H:%M')}}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">No productions yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

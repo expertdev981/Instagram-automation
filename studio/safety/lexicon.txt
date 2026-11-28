@@ -1,0 +1,54 @@
+# severity<TAB>term   (whole word, case-insensitive). critical = auto-reject, warning = review.
+critical	blood
+critical	bloody
+critical	gore
+critical	kill
+critical	killed
+critical	killing
+critical	murder
+critical	dead body
+critical	corpse
+critical	gun
+critical	guns
+critical	shoot
+critical	shot dead
+critical	knife
+critical	stab
+critical	sword fight
+critical	suicide
+critical	beer
+critical	wine
+critical	alcohol
+critical	drunk
+critical	cigarette
+critical	smoking
+critical	vape
+critical	drugs
+critical	sexy
+critical	kiss on the lips
+critical	naked
+critical	damn
+critical	hell
+critical	shut up
+critical	idiot
+critical	hate you
+critical	demon
+critical	zombie
+critical	monster ate
+warning	stupid
+warning	dumb
+warning	fat
+warning	ugly
+warning	scary
+warning	terrified
+warning	die
+warning	died
+warning	dying
+warning	fight
+warning	punch
+warning	weapon
+warning	stranger
+warning	fire
+warning	matches
+warning	medicine
+warning	poison

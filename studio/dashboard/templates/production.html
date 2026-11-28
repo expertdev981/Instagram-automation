@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% block title %}{{p.title or p.id}}{% endblock %}{% block body %}
+<h1>{{p.title or p.id}} <span class="badge">{{p.status}}</span> {% if running %}<span class="badge">running…</span>{% endif %}</h1>
+<p class="muted">{{p.id}} · {{p.instruction}} · cost ${{'%.3f'|format(cost)}} · formats {{m.formats}}</p>
+<div class="card"><h2>Pipeline</h2><div class="pipe">
+{% for s in stages %}{% set st = m.stages.get(s, {}) %}<span class="{{st.status}}" title="{{st.error or ''}}">{{s}}{% if st.seconds %} · {{st.seconds}}s{% endif %}</span>{% endfor %}</div>
+{% for s in stages %}{% set st = m.stages.get(s, {}) %}{% if st.error %}<p class="bad">{{s}}: {{st.error}}</p>{% endif %}{% endfor %}
+<form method="post" action="/productions/{{p.id}}/resume" style="margin-top:8px"><button class="secondary">Resume / retry failed stages</button></form>
+{% if m.notes %}<details><summary>Notes ({{m.notes|length}})</summary>{% for n in m.notes %}<div class="muted">{{n.ts}} {{n.text}}</div>{% endfor %}</details>{% endif %}</div>
+
+{% if renders %}<div class="card"><h2>Videos</h2><div class="row">
+{% for o in renders.outputs %}<div><h3>{{'9:16 master (Reels + Shorts)' if o.cut=='short' else '16:9 long-form'}} · {{'%.1f'|format(o.duration_s)}}s · {{o.width}}×{{o.height}}</h3>
+<video controls preload="metadata" src="/media/{{p.id}}/{{o.path}}"></video></div>{% endfor %}</div>
+{% if qa %}<h3>Quality assurance</h3>{% for r in qa.reports %}<p><strong>{{r.cut}}</strong>: <span class="{{'ok' if r.passed else 'bad'}}">{{'PASS' if r.passed else 'FAIL'}}</span></p>
+<table>{% for c in r.checks %}<tr><td>{{c.name}}</td><td class="{{'ok' if c.passed else ('warn' if c.severity!='critical' else 'bad')}}">{{'✔' if c.passed else '✘'}} {{c.severity}}</td><td>{{c.value if c.value is not none else ''}}</td><td class="muted">{{c.detail}}</td></tr>{% endfor %}</table>{% endfor %}{% endif %}
+<div class="row" style="margin-top:12px">
+<form method="post" action="/productions/{{p.id}}/approve"><input name="approver" placeholder="Your name" required> <button>Approve exact files</button></form>
+<form method="post" action="/productions/{{p.id}}/reject"><input name="reason" placeholder="Reason"> <button class="secondary">Reject</button></form>
+<form method="post" action="/productions/{{p.id}}/publish"><label><input type="checkbox" name="dry_run" value="true"> dry run</label> <button>Publish / schedule</button></form>
+</div>{% if p.approved_by %}<p class="ok">Approved by {{p.approved_by}} for {{p.approved_hashes|length}} file(s).</p>{% endif %}</div>{% endif %}
+
+{% if exports %}<div class="card"><h2>Platform exports</h2><table>{% for e in exports.exports %}<tr><td><strong>{{e.platform}} / {{e.format}}</strong><br><img class="thumb" style="max-width:160px" src="/media/{{p.id}}/{{e.cover_path}}"></td>
+<td><strong>{{e.title}}</strong><pre style="white-space:pre-wrap;font:inherit">{{e.caption or e.description}}</pre>{% if e.tags %}<span class="muted">tags: {{e.tags|join(', ')}}</span>{% endif %}</td></tr>{% endfor %}</table>
+{% if publish %}<h3>Publishing</h3><table>{% for r in publish.records %}<tr><td>{{r.platform}}/{{r.format}}</td><td>{{r.status}}</td><td>{% if r.url %}<a href="{{r.url}}">{{r.url}}</a>{% endif %} {{r.scheduled_for or ''}}</td><td class="muted">{{r.detail}}</td></tr>{% endfor %}</table>{% endif %}</div>{% endif %}
+
+{% if direction %}<div class="card"><h2>Creative direction · {{direction.style_name}}</h2>
+<p>Palette <strong>{{direction.palette.name}}</strong> {% for c in [direction.palette.sky_top,direction.palette.ground]+direction.palette.accents %}<span class="badge" style="background:{{c}}">&nbsp;&nbsp;</span>{% endfor %}
+· font {{direction.subtitle.font}} · camera {{direction.camera_language}} · transitions {{direction.transitions|join(', ')}} · music {{direction.music.mode}} {{direction.music.tempo_bpm}}bpm ({{direction.music.instruments|join(', ')}}) · narration {{direction.narration_style}} ({{direction.narrator_voice}}) · pacing {{direction.pacing}}</p>
+<p class="muted">{{direction.rationale}}</p></div>{% endif %}
+
+{% if bible %}<div class="card"><h2>Characters (locked)</h2><div class="grid">{% for c in bible.characters %}
+<div><img class="thumb" src="/media/{{p.id}}/{{bible.reference_sheets[c.char_id]}}"><strong>{{c.name}}</strong> · {{c.species}}<br><span class="muted">voice {{c.voice_id}} · {{c.outfit}} · hash {{bible.hashes[c.char_id][:10]}}</span></div>{% endfor %}</div></div>{% endif %}
+
+{% if story %}<div class="card"><h2>Script · {{story.title}}</h2><p><em>{{story.logline}}</em> — moral: {{story.moral}} <span class="badge">{{story.generator}}</span></p>
+{% if validation %}<p>Validation: <span class="{{'ok' if validation.passed else 'bad'}}">{{'passed' if validation.passed else 'failed'}}</span> {% for f in validation.findings %}<span class="badge {{'bad' if f.severity=='critical' else 'warn'}}">{{f.message}}</span>{% endfor %}</p>{% endif %}
+{% for sc in story.scenes %}{% set sb = (storyboard.scenes|selectattr('scene_id','equalto',sc.scene_id)|list|first) if storyboard else None %}
+<div class="card" style="margin-bottom:8px"><div class="row"><div style="flex:2 1 380px"><h3>{{sc.scene_id}} · {{sc.beat}} {% if sc.longform_only %}<span class="badge">long cut only</span>{% endif %}</h3>
+<p class="muted">{{sc.action}} · {{sc.time_of_day}} · {{sc.mood}}</p>{% for ln in sc.lines %}<p class="line"><span class="speaker">{{ln.speaker}}</span> ({{ln.emotion}}): {{ln.text}}</p>{% endfor %}
+{% if sb %}<p class="muted">{% for sh in sb.shots %}{{sh.shot_type}}/{{sh.camera_move}} on {{sh.background.kind}}{% if not loop.last %} → {% endif %}{% endfor %} · out: {{sb.transition_out}}</p>{% endif %}
+<form method="post" action="/productions/{{p.id}}/regenerate"><input type="hidden" name="scene" value="{{sc.scene_id}}"><button class="secondary">Regenerate this scene</button></form></div>
+<div style="flex:1 1 200px" class="grid">{% if art %}{% for item in art['items'] if item.scene_id == sc.scene_id and item.cut == 'short' %}{% for sid, path in item.keyframes.items() %}<img class="thumb" title="{{sid}}" src="/media/{{p.id}}/{{path}}">{% endfor %}{% endfor %}{% endif %}</div></div></div>{% endfor %}</div>{% endif %}
+{% endblock %}
